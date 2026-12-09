@@ -37,6 +37,7 @@ def watch_queue():
             listed = json.loads(F.gh("issue", "list", "--label", F.CFG["labels"]["queued"], "--state", "open",
                                      "--json", "number,title,createdAt", "--limit", "100"))
             QUEUE.update(issues=[i for i in listed if not F.load_job(i["number"])], error=None, at=F.now())
+            F.settle_merged()
         except Exception as e:  # no network or gh login: say so on the board instead of showing an empty column
             QUEUE.update(error=str(e).strip().splitlines()[-1][:200] if str(e).strip() else "GitHub can't be reached.")
         time.sleep(60)

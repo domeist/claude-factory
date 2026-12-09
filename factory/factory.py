@@ -210,7 +210,23 @@ def cmd_report(args):
         print(f"Cross-job report: {path}")
 
 
+def settle_merged():
+    """A person merged a waiting job's pull request by hand: move it to done. Skipped while a run is going."""
+    try:
+        with Lock():
+            for job in record.all_jobs():
+                if job["state"] == "needs_person" and job.get("pr") and \
+                        json.loads(shell.gh("pr", "view", str(job["pr"]), "--json", "state"))["state"] == "MERGED":
+                    finishing.merged(job, by="")
+    except SystemExit:
+        pass
+
+
 def cmd_status(args):
+    try:
+        settle_merged()
+    except Exception:  # offline: show the last known state
+        pass
     for j in record.all_jobs():
         secs = sum(s["seconds"] for s in j["stages"])
         print(f"#{j['issue']:<5} {j['state']:<15} round {j['round']}  ${j['cost_usd']:.2f}  {secs // 60}m  "
