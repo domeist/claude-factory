@@ -1,0 +1,34 @@
+{
+  "main_branch": "main",
+  "max_rounds": 3,
+  "job_budget_usd": 10,
+  "setup": "npm ci",
+  "copy_into_job": [],
+  "network_allow": [
+    "registry.npmjs.org"
+  ],
+  "reviewers": {
+    "code": {
+      "model": "sonnet",
+      "model_risky": "opus"
+    }
+  },
+  "wait_out_usage_limit": false,
+  "browser": {
+    "start": "npx expo start --web --port $PORT",
+    "env_file": ".env.local",
+    "env": [
+      "EXPO_PUBLIC_SUPABASE_URL",
+      "EXPO_PUBLIC_SUPABASE_ANON_KEY"
+    ],
+    "allow": [
+      "yourproject.supabase.co"
+    ],
+    "sign_in": {
+      "path": "/sign-in",
+      "email": "FACTORY_TEST_EMAIL",
+      "password": "FACTORY_TEST_PASSWORD",
+      "submit": "text=Sign in"
+    }
+  }
+}

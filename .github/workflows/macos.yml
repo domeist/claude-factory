@@ -1,0 +1,14 @@
+name: macos
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays: GitHub's Mac machines are often unavailable, so this must not gate pull requests
+  workflow_dispatch:
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m unittest discover -s tests -v
